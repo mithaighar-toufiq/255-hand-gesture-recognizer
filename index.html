@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>255 Hand Gesture Recognizer Lab - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="10" fill="#07332e"/><path d="M20 44 V24 M28 44 V16 M36 44 V19 M44 44 V26" stroke="#f5b942" stroke-width="5" stroke-linecap="round"/><path d="M20 44 L13 36" stroke="#f5b942" stroke-width="5" stroke-linecap="round"/><path d="M17 44 h30 v8 a6 6 0 0 1 -6 6 H23 a6 6 0 0 1 -6 -6 Z" fill="#0e5a50"/><circle cx="28" cy="14" r="3" fill="#7ee0c3"/><circle cx="44" cy="24" r="3" fill="#7ee0c3"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 255 - AI</p>
+    <h1>Hand Gesture Recognizer Lab</h1>
+    <p class="sub">Set each finger extended or folded on the simulated hand skeleton. A plain rule table then classifies the finger pattern and runs the mapped action on the stage below.</p>
+  </div>
+</header>
+
+<div class="honest" role="note">
+  <strong>Honest label:</strong> this is a rule-based lab, not real computer vision and not deep learning. No model runs here and there is no accuracy percentage to claim. Real gesture systems first detect 21 hand landmarks from a camera with a trained model; this page simulates those landmarks so you can learn the classification step that comes after detection. The optional camera button only shows a preview - no detection runs on that feed.
+</div>
+
+<main>
+  <section class="card handCard">
+    <h2>Simulated hand skeleton</h2>
+    <p class="hint">21 simulated landmarks: 1 wrist point plus 4 points per finger, the same layout real hand-tracking models output. Toggle a finger to fold or extend it.</p>
+    <div class="handWrap">
+      <svg id="handSvg" viewBox="0 0 400 430" role="img" aria-label="Simulated hand skeleton with toggleable fingers"></svg>
+    </div>
+    <div id="fingerToggles" class="toggles" aria-label="Finger toggles"></div>
+    <p class="patternLine">Finger pattern (thumb, index, middle, ring, pinky): <strong id="patternText">1 1 1 1 1</strong></p>
+  </section>
+
+  <section class="card resultCard">
+    <h2>Classification result</h2>
+    <p id="gestureName" class="gestureName">Open Palm</p>
+    <p id="gestureDesc" class="gestureDesc"></p>
+    <dl class="facts">
+      <div><dt>Match type</dt><dd id="matchType">Exact rule match</dd></div>
+      <div><dt>Fingers extended</dt><dd id="extendedCount">5 of 5</dd></div>
+      <div><dt>Mapped action</dt><dd id="mappedAction">Hold</dd></div>
+      <div><dt>Nearest known gesture</dt><dd id="nearestGesture">Open Palm</dd></div>
+    </dl>
+    <h3>Try a preset gesture</h3>
+    <div id="presetGrid" class="presets"></div>
+  </section>
+
+  <section class="card stageCard">
+    <h2>Action stage</h2>
+    <p class="hint">Recognized gestures drive this mock media player, the way a smart TV or presentation remote would react. Use presets or finger toggles and watch it respond.</p>
+    <div class="stage">
+      <div class="slideBox">
+        <p class="slideKicker">Slide</p>
+        <p id="slideTitle" class="slideTitle">Welcome</p>
+        <p id="slideMeta" class="slideMeta">Slide 1 of 4</p>
+        <div id="cursorDot" class="cursorDot" aria-hidden="true"></div>
+      </div>
+      <div class="stageState">
+        <p>Playback: <strong id="playState">Paused</strong></p>
+        <p>Volume: <strong id="volumeText">50%</strong></p>
+        <div class="bar"><div id="volumeBar"></div></div>
+        <p>Last action: <strong id="lastAction">None yet</strong></p>
+      </div>
+    </div>
+    <button type="button" id="btnResetStage" class="ghost">Reset stage</button>
+  </section>
+
+  <section class="card challengeCard">
+    <h2>Gesture challenge</h2>
+    <p class="hint">A target gesture is named. Set the fingers yourself, then check. Score and streak are saved on this device only.</p>
+    <p class="targetLine">Target: <strong id="challengeTarget">Press start</strong></p>
+    <p id="challengeMsg" class="msg" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" id="btnStartChallenge">Start challenge</button>
+      <button type="button" id="btnCheckChallenge" disabled>Check my gesture</button>
+      <button type="button" id="btnSkipChallenge" class="ghost" disabled>Skip</button>
+    </div>
+    <p class="scoreLine">Score: <strong id="scoreText">0</strong> &nbsp; Streak: <strong id="streakText">0</strong> &nbsp; Best streak: <strong id="bestText">0</strong></p>
+  </section>
+
+  <section class="card cameraCard">
+    <h2>Optional camera preview</h2>
+    <p class="hint">Preview only. Nothing is detected, recorded or sent anywhere. Your browser will ask for permission, and the preview works only in a secure context (https or localhost) in most browsers - opening this file directly may block it, which is expected.</p>
+    <video id="camVideo" autoplay playsinline muted hidden></video>
+    <p id="camMsg" class="msg" aria-live="polite">Camera is off.</p>
+    <div class="row">
+      <button type="button" id="btnCamStart">Start camera preview</button>
+      <button type="button" id="btnCamStop" class="ghost" disabled>Stop camera</button>
+    </div>
+  </section>
+
+  <section class="card historyCard">
+    <h2>Recognition history</h2>
+    <p class="hint">Every distinct gesture you form is logged here with the time, saved on this device only.</p>
+    <ul id="historyList" class="history"></ul>
+    <p id="historyEmpty" class="hint">No gestures logged yet.</p>
+    <button type="button" id="btnClearHistory" class="ghost">Clear history</button>
+  </section>
+</main>
+
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
